@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quantel Paintbox - Ada + Fortran GPU Physics</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0a0a0a;
+      color: #00ff88;
+      font-family: 'IBM Plex Mono', 'Courier New', monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 1.4em;
+      margin-bottom: 4px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .subtitle {
+      color: #668899;
+      font-size: 0.75em;
+      margin-bottom: 16px;
+    }
+    #quantel-canvas {
+      border: 1px solid #1a3a2a;
+      background: #000;
+      image-rendering: pixelated;
+      width: 512px;
+      height: 512px;
+      cursor: crosshair;
+    }
+    .info-bar {
+      display: flex;
+      gap: 24px;
+      margin-top: 12px;
+      font-size: 0.7em;
+      color: #446655;
+    }
+    .info-bar span { color: #00cc66; }
+    #status { color: #00ff88; }
+    #step-counter { color: #ffcc00; }
+    #info { color: #4488aa; }
+    .physics-note {
+      margin-top: 20px;
+      max-width: 512px;
+      font-size: 0.65em;
+      color: #334444;
+      line-height: 1.5;
+      text-align: center;
+    }
+    .physics-note strong { color: #556666; }
+  </style>
+</head>
+<body>
+  <h1>Quantel Paintbox</h1>
+  <div class="subtitle">Ada + Fortran GPU Physics &middot; WebGPU Compute</div>
+  <canvas id="quantel-canvas"></canvas>
+  <div class="info-bar">
+    <div id="status">Initializing...</div>
+    <div id="step-counter">Step: 0</div>
+    <div id="info"></div>
+  </div>
+  <div class="physics-note">
+    <strong>Not rasterization.</strong> Each pixel carries a 2D wave equation.
+    Brush strokes inject energy. Color channels propagate at different speeds
+    (chromatic dispersion). Click and drag to paint with physical light.
+    <br><br>
+    Fortran compute &rarr; Ada assurance &rarr; WebGPU dispatch
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
